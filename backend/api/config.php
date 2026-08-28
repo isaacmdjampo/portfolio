@@ -2,12 +2,12 @@
 //  Configuration Email SMTP Gmail
 
  
-define('SMTP_HOST',    'smtp.gmail.com');
-define('SMTP_PORT',    587);
-define('SMTP_USER',    'mdjamposchamirisaac@gmail.com');      
-define('SMTP_PASS',    'ifzsmzpafvjrucua');      
-define('SMTP_FROM',    'mdjamposchamirisaac@gmail.com');       
-define('RECIPIENT',    'mdjamposchamirisaac@gmail.com');       
+define('SMTP_HOST', getenv('MAIL_HOST') ?: 'smtp.gmail.com');
+define('SMTP_PORT', (int) (getenv('MAIL_PORT') ?: 587));
+define('SMTP_USER', getenv('MAIL_USERNAME') ?: '');
+define('SMTP_PASS', getenv('MAIL_PASSWORD') ?: '');
+define('SMTP_FROM', getenv('MAIL_USERNAME') ?: '');
+define('RECIPIENT', getenv('MAIL_RECEIVER') ?: '');
  
 // CORS — autorise uniquement les origines locales du frontend.
 $allowedOrigins = [

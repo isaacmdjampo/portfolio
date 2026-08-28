@@ -1,0 +1,24 @@
+FROM node:22-alpine AS frontend-build
+
+WORKDIR /app
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ .
+ARG VITE_CONTACT_ENDPOINT=/api/contact.php
+ENV VITE_CONTACT_ENDPOINT=$VITE_CONTACT_ENDPOINT
+RUN npm run build
+
+FROM php:8.3-apache
+
+RUN a2enmod rewrite
+COPY docker/vercel/apache.conf /etc/apache2/sites-available/000-default.conf
+COPY docker/vercel/start-vercel.sh /usr/local/bin/start-vercel.sh
+COPY --from=frontend-build /app/dist /var/www/html
+COPY backend/api /var/www/html/api
+RUN mkdir -p /var/www/html/cache \
+    && chown -R www-data:www-data /var/www/html/cache \
+    && chmod +x /usr/local/bin/start-vercel.sh
+
+ENV PORT=80
+EXPOSE 80
+CMD ["/usr/local/bin/start-vercel.sh"]

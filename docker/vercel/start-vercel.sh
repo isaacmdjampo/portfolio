@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+
+PORT_TO_USE="${PORT:-80}"
+sed -i "s/Listen 80/Listen ${PORT_TO_USE}/" /etc/apache2/ports.conf
+sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT_TO_USE}>/" /etc/apache2/sites-available/000-default.conf
+
+exec apache2-foreground
