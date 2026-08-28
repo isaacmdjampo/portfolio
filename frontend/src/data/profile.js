@@ -20,7 +20,7 @@ export const profile = {
     youtube: ''
   },
   stats: [
-    { value: '04', label: 'projets réalisés' },
+    { value: '05', label: 'projets réalisés' },
     { value: '01', label: 'expérience professionnelle' },
     { value: '12+', label: 'technologies pratiquées' },
     { value: 'M1', label: 'Big Data en cours' }
