@@ -31,7 +31,7 @@ const toggleTheme = () => {
     <nav class="main-nav" :class="{ open: menuOpen }" aria-label="Navigation principale">
       <a v-for="item in navItems" :key="item.href" :href="item.href" @click="closeMenu">{{ item.label }}</a>
       <button class="theme-toggle" type="button" :aria-label="lightMode ? 'Activer le mode sombre' : 'Activer le mode clair'" @click="toggleTheme">{{ lightMode ? 'Noir' : 'Clair' }} <span>{{ lightMode ? '◐' : '◑' }}</span></button>
-      <a class="nav-cv" href="/CV/CV_Isaac_Schamir_MDjampo.pdf" download>CV <span>↗</span></a>
+      <a class="nav-cv" href="/CV/CV_Isaac_Schamir_Mdjampo.pdf" download>CV <span>↗</span></a>
     </nav>
   </header>
 </template>
